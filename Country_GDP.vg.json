@@ -1,0 +1,66 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Country GDP in Year 2024",
+  "width": 1100,
+  "height": 650,
+  "projection": {"type": "naturalEarth1"},
+  "layer": [
+    {
+      "data": {"sphere": true},
+      "mark": {
+        "type": "geoshape",
+        "fill": "#e6f2ff",   
+        "stroke": "#cce0ff", 
+        "strokeWidth": 0.5
+      }
+    },
+    {
+      "data": { "graticule": { "step": [30, 30] } },
+      "mark": {
+        "type": "geoshape",
+        "fill": null,
+        "stroke": "#cce0ff",
+        "strokeWidth": 0.7
+      }
+    },
+    {
+        "data": {
+            "url": "https://raw.githubusercontent.com/vega/vega-datasets/master/data/world-110m.json",
+            "format": { "type": "topojson", "feature": "countries" }
+        },
+        "transform": [
+        {
+          "lookup": "id",
+          "from": {
+            "data": { "url": "iso3_to_id.csv" },
+            "key": "id",
+            "fields": ["iso_a3"]
+          }
+        },
+        {
+            "lookup": "iso_a3",
+            "from": {
+                "data": { "url": "Country_GDP.csv" },
+                "key": "iso_code",
+                "fields": ["Country","2024"]
+            }
+        }
+        ],
+        "mark": { "type": "geoshape", "stroke": "white" },
+        "encoding": {
+            "color": {
+            "field": "2024",
+            "type": "quantitative",
+            "title": "GDP in USD",
+            "scale": { "type": "log" }
+            },
+            "tooltip": [
+            { "field": "Country", "title": "Country Name" },
+            { "field": "2024", "title": "GDP (USD)" }
+            ]
+        }
+    }
+  ]
+}
+
+
